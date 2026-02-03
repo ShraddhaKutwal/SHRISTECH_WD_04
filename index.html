@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Blog Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <h2>MyBlog</h2>
+  <div>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('login')">Admin</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home" class="page">
+  <h1>Welcome to MyBlog ✨</h1>
+  <div id="blog-list" class="blog-grid"></div>
+</div>
+
+<!-- BLOG VIEW -->
+<div id="view" class="page hidden">
+  <h1 id="view-title"></h1>
+  <p id="view-content"></p>
+  <button onclick="likeBlog()">❤️ Like <span id="likes">0</span></button>
+  <br><br>
+  <button onclick="showPage('home')">⬅ Back</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="page hidden">
+  <h1>Admin Login</h1>
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="page hidden">
+  <h1>Admin Panel</h1>
+  <button onclick="logout()">Logout</button>
+  <br><br>
+
+  <input id="title" placeholder="Blog Title">
+  <textarea id="content" placeholder="Blog Content"></textarea>
+  <button onclick="addBlog()">Add Blog</button>
+
+  <h2>All Blogs</h2>
+  <ul id="admin-list"></ul>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
